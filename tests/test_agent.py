@@ -3,11 +3,13 @@ from agente_ucv.agent import (
     calcular_promedio
 )
 
+
 def test_api():
 
     resultado = explicar_concepto("api")
 
     assert resultado["status"] == "success"
+    assert resultado["explicacion"] == "Una API permite comunicación entre sistemas."
 
 
 def test_concepto_no_existente():
@@ -21,7 +23,8 @@ def test_promedio():
 
     resultado = calcular_promedio([15, 18, 20])
 
-    assert resultado["promedio"] == 17.666666666666668
+    assert resultado["status"] == "success"
+    assert round(resultado["promedio"], 2) == 17.67
 
 
 def test_lista_vacia():

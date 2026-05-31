@@ -17,3 +17,7 @@ pytest = "^9.0.3"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+packages = [
+    { include = "agente_ucv" }
+]

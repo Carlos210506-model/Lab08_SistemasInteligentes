@@ -21,6 +21,20 @@ def explicar_concepto(concepto: str) -> dict:
         "explicacion": "Concepto no registrado."
     }
 
+
+def calcular_promedio(notas):
+
+    if len(notas) == 0:
+        return {
+            "status": "error"
+        }
+
+    return {
+        "status": "success",
+        "promedio": sum(notas) / len(notas)
+    }
+
+
 root_agent = Agent(
     model="gemini-flash-latest",
     name="agente_ucv",
@@ -30,5 +44,8 @@ root_agent = Agent(
     Responde en español.
     Usa lenguaje simple.
     """,
-    tools=[explicar_concepto],
+    tools=[
+        explicar_concepto,
+        calcular_promedio
+    ],
 )
